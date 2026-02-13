@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffe6f0; /* pink background */
+    text-align: center;
+}
+
+/* Hide pages except first */
+#page2, #page3 {
+    display: none;
+}
+
+h1 {
+    color: #ff66b2; /* pink headers */
+    font-size: 50px;
+    margin-top: 30px;
+}
+
+/* Circle image */
+.circle-img {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(255,102,178,0.4); /* pinkish shadow */
+}
+
+.circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Buttons */
+.btn {
+    background-color: #ff66b2; /* pink button */
+    color: white;
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background-color: #ff3399; /* darker pink hover */
+    transform: scale(1.05);
+}
+
+/* Gallery */
+.gallery {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.polaroid {
+    background: #ffe6f0; /* pink polaroid background */
+    padding: 15px;
+    box-shadow: 0 6px 15px rgba(255,102,178,0.3); /* pink shadow */
+    border-radius: 8px;
+    transition: transform 0.5s, box-shadow 0.5s;
+}
+
+.polaroid img, .polaroid video {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 5px;
+    transition: transform 0.5s, filter 0.5s;
+}
+
+/* Hover effect for images/videos */
+.polaroid:hover {
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow: 0 8px 25px rgba(255,51,153,0.7); /* pink hover */
+}
+
+.polaroid:hover img, .polaroid:hover video {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* Envelope / Letter Page */
+#envelope {
+    margin-top: 50px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    width: 300px;
+}
+
+#envelope:hover {
+    transform: scale(1.05);
+}
+
+#letter {
+    display: none;
+    background: #fff0f5; /* pinkish letter */
+    border: 2px solid #ff66b2; /* pink border */
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 600px;
+    font-size: 20px;
+    line-height: 1.6;
+    border-radius: 12px;
+    position: relative;
+    text-align: left;
+}
+
+/* GIF inside letter */
+#letter img {
+    width: 150px; 
+    height: 150px;
+    border-radius: 50%; 
+    display: block;
+    margin: 0 auto 20px;
+}
+
+/* Heart splash effect */
+.heart {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: #ff66b2;
+    transform: rotate(-45deg);
+    animation: heartSplash 0.8s ease-out forwards;
+    z-index: 10;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: #ff66b2;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -20px;
+    left: 0;
+}
+
+.heart::after {
+    left: 20px;
+    top: 0;
+}
+
+@keyframes heartSplash {
+    0% { transform: scale(0) rotate(-45deg); opacity: 1; }
+    50% { transform: scale(1.5) rotate(-45deg); opacity: 1; }
+    100% { transform: scale(2) rotate(-45deg); opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" autoplay loop>
+<source src="Moira & Jason - Ikaw At Ako (Lyric Video).mp3" type="audio/mpeg">
+Your browser does not support the audio element.
+</audio>
+
+<!-- 💕 PAGE 1 -->
+<div id="page1">
+    <h1>Happy Valentine's Day! ❤️</h1>
+
+    <div class="circle-img">
+        <img src="anya.jpg" alt="Valentine">
+    </div>
+
+    <p style="font-size:25px;">(o◕‿◕o)</p>
+    <p style="font-size:20px;">Click the next button!! ❤️</p>
+
+    <button class="btn" onclick="showPage2()">Next!! ^w^</button>
+</div>
+
+<!-- 💖 PAGE 2 -->
+<div id="page2">
+    <h1>With babe :3 </h1>
+
+    <div class="gallery">
+        <div class="polaroid"><img src="una.jpg"></div>
+        <div class="polaroid"><img src="pangalawa.jpg"></div>
+        <div class="polaroid"><img src="pangatlo.jpg"></div>
+        <div class="polaroid"><img src="pangapat.jpg"></div>
+        <!-- Video instead of image -->
+        <div class="polaroid">
+            <video src="HAHA.mp4" autoplay muted loop></video>
+        </div>
+        <div class="polaroid"><img src="panganim.jpg"></div>
+    </div>
+
+    <button class="btn" onclick="showPage3()">Next →</button>
+</div>
+
+<!-- 🎁 PAGE 3 - Envelope -->
+<div id="page3">
+    <h1>Your Special Letter ❤️</h1>
+
+    <!-- Envelope image -->
+    <img id="envelope" src="envelope-removebg-preview.png" alt="Click to open">
+
+    <!-- Hidden letter -->
+    <div id="letter">
+        <!-- GIF inside letter -->
+        <img src="anyahaha.gif" alt="Cute Heart GIF"><br>
+
+"Dear babe,<br><br>
+Every moment with you is a treasure.<br>
+I hope this little surprise brightens your day.<br><br>
+iloveyousomuch, ❤️<br>
+Sana masaya ka lagi kasama ako, and kahit na kunti lang nabibigay ko sayo tuwing may gantong occasions, sana maintindihan mo. Pero ang mahalaga naman dito ay yung bonding natin dalawa.<br><br>
+Soon makaka bili din tayo ng mahal na regalo, but for now, mumurahin muna — HAHA. Mahal na mahal kita, sana magustohan mo ito. Sana maintindihan mo rin kung nagagalit ako kasi mahal lang kita.<br><br>
+Sana patuloy lang pag uupdate mo lagi kasi it really helps talaga sa mental health. I appreciate it talaga, mahal na mahal kita babe.<br><br>
+Malalagpasan din natin ang lahat, and soon magpapahinga nalang tayo and chill.<br><br>
+Happy Valentine's babe 😚"
+    </div>
+</div>
+
+<script>
+function showPage2() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+
+    var music = document.getElementById("bgMusic");
+    music.play().catch(() => {});
+}
+
+function showPage3() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+
+    var music = document.getElementById("bgMusic");
+    music.play().catch(() => {});
+}
+
+// Play music on page load
+window.addEventListener('load', function() {
+    var music = document.getElementById("bgMusic");
+    music.play().catch(() => {});
+});
+
+// Envelope click to show letter and heart splash
+document.addEventListener('DOMContentLoaded', function() {
+    var envelope = document.getElementById("envelope");
+    var letter = document.getElementById("letter");
+
+    envelope.addEventListener('click', function(e) {
+        // Create heart
+        var heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = (envelope.offsetLeft + envelope.width/2 - 20) + 'px';
+        heart.style.top = (envelope.offsetTop + envelope.height/2 - 20) + 'px';
+        document.body.appendChild(heart);
+
+        // Remove heart after animation
+        setTimeout(() => {
+            heart.remove();
+        }, 800);
+
+        // Show letter
+        letter.style.display = "block";
+        envelope.style.display = "none";
+    });
+});
+</script>
+
+</body>
+</html>
